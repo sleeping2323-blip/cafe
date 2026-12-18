@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDORI MATCHA | Japanese Tea House</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --green:#315b43;
+  --dark:#203d2c;
+  --light:#f5f4eb;
+  --cream:#e9e6d5;
+  --gold:#c6a66b;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Kanit',sans-serif;background:var(--light);color:#26372b}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+header{
+  background:var(--dark);color:white;padding:15px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:12px;
+}
+.logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:2px}
+.logo span{color:#c5d5a4}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:transparent;color:white;padding:9px 12px;border-radius:20px}
+nav button:hover,nav button.active{background:#52765a}
+.container{max-width:1150px;margin:auto;padding:35px 20px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  min-height:390px;border-radius:20px;padding:60px 8%;
+  background:linear-gradient(90deg,rgba(25,53,35,.9),rgba(25,53,35,.2)),
+  url('https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=1400') center/cover;
+  display:flex;align-items:center;color:white;
+}
+.hero h1{font-family:'Playfair Display',serif;font-size:55px}
+.hero p{font-size:17px;margin:15px 0 25px}
+.btn{background:var(--green);color:white;padding:11px 20px;border-radius:8px}
+.btn:hover{background:var(--dark)}
+.btn.gold{background:var(--gold);color:#24382a}
+.btn.light{background:#e9e6d5;color:#26372b}
+.btn.red{background:#a9473e}
+.btn.small{padding:6px 11px;font-size:13px}
+.section-title{text-align:center;margin:35px 0 22px}
+.section-title h2{font-size:28px;color:var(--dark)}
+.section-title p{color:#788276}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #24382a12}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-body{padding:16px}
+.card-body h3{margin-bottom:5px}
+.price{color:var(--green);font-weight:600;font-size:18px;margin:9px 0}
+.badge{background:#e4eddf;color:#315b43;padding:4px 9px;border-radius:20px;font-size:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:11px;border:1px solid #d5d9ce;border-radius:8px;background:white;max-width:100%}
+.toolbar input{flex:1;min-width:180px}
+.panel{background:white;padding:22px;border-radius:14px;margin:18px 0;box-shadow:0 3px 14px #24382a10}
+.form-box{max-width:460px;margin:25px auto;background:white;padding:28px;border-radius:15px}
+.form-box h2{text-align:center;margin-bottom:20px}
+.form-box input,.form-box select{width:100%;margin:7px 0 14px}
+label{font-size:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #e9e9e1}
+th{background:#edf0e8;color:var(--dark)}
+footer{text-align:center;background:var(--dark);color:#eee;padding:25px;margin-top:45px}
+footer p{font-size:13px;color:#c7d1c5;margin-top:6px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{background:#e7ecdf;padding:4px 10px;border-radius:5px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{background:#edf1e8;padding:18px;border-radius:12px}
+.stat strong{font-size:25px;color:var(--green);display:block}
+.empty{text-align:center;padding:40px;color:#888}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+#admin .toolbar input,#admin .toolbar select{flex:1;min-width:145px}
+#admin .panel h3{margin-bottom:14px}
+hr{border:0;border-top:1px solid #eee;margin:17px 0}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding:35px 25px;min-height:300px}
+ .hero h1{font-size:38px}
+ .container{padding:22px 14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MIDORI <span>MATCHA</span></div>
+  <nav id="navbar">
+    <button onclick="showPage('home')">หน้าหลัก</button>
+    <button onclick="showPage('products')">สินค้า</button>
+    <button onclick="showPage('cart')">ตะกร้า (<span id="cartCount">0</span>)</button>
+    <button onclick="showPage('login')" id="loginNav">เข้าสู่ระบบ</button>
+    <button onclick="showPage('register')" id="registerNav">สมัครสมาชิก</button>
+    <button onclick="showPage('profile')" id="profileNav" style="display:none">บัญชีของฉัน</button>
+    <button onclick="showPage('history')" id="historyNav" style="display:none">ประวัติสั่งซื้อ</button>
+    <button onclick="showPage('admin')" id="adminNav" style="display:none">จัดการร้าน</button>
+    <button onclick="logout()" id="logoutNav" style="display:none">ออกจากระบบ</button>
+  </nav>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <span class="badge">JAPANESE TEA HOUSE</span>
+      <h1>MIDORI MATCHA</h1>
+      <p>สัมผัสความละมุนของมัทฉะคุณภาพ<br>ความสุขเล็ก ๆ ในทุกแก้วของคุณ</p>
+      <button class="btn gold" onclick="showPage('products')">เลือกชมเมนู</button>
+    </div>
+  </div>
+  <div class="section-title">
+    <h2>Our Signature Menu</h2>
+    <p>เมนูแนะนำจาก MIDORI MATCHA</p>
+  </div>
+  <div id="featured" class="grid"></div>
+  <div class="section-title">
+    <h2>About MIDORI</h2>
+    <p>ร้านมัทฉะที่ใส่ใจในทุกขั้นตอน ตั้งแต่การคัดสรรชาไปจนถึงแก้วที่ส่งถึงคุณ</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="page">
+  <div class="section-title">
+    <h2>OUR MENU</h2>
+    <p>เลือกเมนูมัทฉะที่คุณชื่นชอบ</p>
+  </div>
+  <div class="toolbar">
+    <input id="searchProduct" placeholder="ค้นหาสินค้า..." oninput="renderProducts()">
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="ทั้งหมด">ทุกหมวดหมู่</option>
+      <option value="มัทฉะ">มัทฉะ</option>
+      <option value="เครื่องดื่ม">เครื่องดื่ม</option>
+      <option value="ขนม">ขนม</option>
+    </select>
+  </div>
+  <div id="productList" class="grid"></div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="page">
+  <div class="section-title"><h2>YOUR CART</h2><p>รายการสินค้าของคุณ</p></div>
+  <div class="panel" id="cartContent"></div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+  <div class="form-box">
+    <h2>เข้าสู่ระบบ</h2>
+    <form onsubmit="login(event)">
+      <label>อีเมล</label>
+      <input type="email" id="loginEmail" required placeholder="example@email.com">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="loginPassword" required placeholder="รหัสผ่าน">
+      <button class="btn" style="width:100%">เข้าสู่ระบบ</button>
+    </form>
+    <p style="text-align:center;margin-top:15px">ยังไม่มีบัญชี? <a href="#" onclick="showPage('register')">สมัครสมาชิก</a></p>
+    <hr>
+    <p style="font-size:13px;color:#777">ทดลอง Admin: admin@midori.com / admin123</p>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="page">
+  <div class="form-box">
+    <h2>สมัครสมาชิก</h2>
+    <form onsubmit="register(event)">
+      <label>ชื่อ-นามสกุล</label>
+      <input id="regName" required placeholder="ชื่อของคุณ">
+      <label>เบอร์โทรศัพท์</label>
+      <input id="regPhone" required placeholder="เบอร์โทรศัพท์">
+      <label>อีเมล</label>
+      <input type="email" id="regEmail" required placeholder="example@email.com">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="regPassword" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร">
+      <button class="btn" style="width:100%">สมัครสมาชิก</button>
+    </form>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <div class="section-title"><h2>MY ACCOUNT</h2><p>ข้อมูลสมาชิกของคุณ</p></div>
+  <div class="panel" id="profileContent"></div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+  <div class="section-title"><h2>ORDER HISTORY</h2><p>ประวัติการสั่งซื้อของคุณ</p></div>
+  <div id="historyContent"></div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+  <div class="section-title"><h2>MIDORI ADMIN</h2><p>ระบบจัดการร้านค้า</p></div>
+  <div class="stat-grid" id="adminStats"></div>
+
+  <div class="panel">
+    <h3 id="productFormTitle">เพิ่มสินค้าใหม่</h3>
+    <form class="toolbar" onsubmit="addProduct(event)">
+      <input id="newCode" placeholder="รหัสสินค้า เช่น MT001" required>
+      <input id="newName" placeholder="ชื่อสินค้า" required>
+      <input id="newPrice" type="number" min="1" placeholder="ราคา" required>
+      <select id="newCategory"><option>มัทฉะ</option><option>เครื่องดื่ม</option><option>ขนม</option></select>
+      <input id="newStock" type="number" min="0" placeholder="จำนวนคงเหลือ" value="20" required>
+      <input id="newImage" placeholder="ลิงก์รูปภาพ (ไม่ใส่ก็ได้)">
+      <button class="btn" id="productSubmit">เพิ่มสินค้า</button>
+      <button class="btn light" type="button" id="cancelProductEdit" onclick="resetProductForm()" style="display:none">ยกเลิกแก้ไข</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>จัดการสินค้า</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>รหัสสินค้า</th><th>สินค้า</th><th>หมวดหมู่</th><th>ราคา</th><th>คงเหลือ</th><th>จัดการ</th></tr></thead>
+      <tbody id="adminProducts"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <div class="topbar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3>จัดการสมาชิก</h3><button class="btn" onclick="addMember()">+ เพิ่มสมาชิก</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>รหัสสมาชิก</th><th>ชื่อ</th><th>อีเมล</th><th>เบอร์โทร</th><th>แต้มสะสม</th><th>จัดการ</th></tr></thead>
+      <tbody id="adminMembers"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <h3>จัดการคำสั่งซื้อ</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>เลขที่</th><th>ลูกค้า</th><th>รหัสสมาชิก</th><th>ยอดรวม</th><th>วันที่</th><th>สถานะ</th><th>รายละเอียด</th></tr></thead>
+      <tbody id="adminOrders"></tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">MIDORI <span>MATCHA</span></div>
+  <p>Japanese Tea House | Fresh Matcha Everyday</p>
+  <p>© 2026 MIDORI MATCHA. All rights reserved.</p>
+</footer>
+
+<script>
+// ---------------- DATA ----------------
+
+const defaultProducts = [
+ {id:1,code:"MT001",stock:20,name:"Premium Matcha Latte",price:95,category:"มัทฉะ",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600"},
+ {id:2,code:"MT002",stock:20,name:"Pure Matcha",price:85,category:"มัทฉะ",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"},
+ {id:3,code:"MT003",stock:20,name:"Strawberry Matcha",price:110,category:"เครื่องดื่ม",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"},
+ {id:4,code:"MT004",stock:20,name:"Hojicha Latte",price:100,category:"เครื่องดื่ม",image:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600"},
+ {id:5,code:"MT005",stock:20,name:"Matcha Cheesecake",price:125,category:"ขนม",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"},
+ {id:6,code:"MT006",stock:20,name:"Matcha Cookie",price:55,category:"ขนม",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600"}
+];
+
+function getData(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function saveData(key,value) {
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
+let products=getData("midori_products",defaultProducts);
+let users=getData("midori_users",[
+ {id:1,memberCode:"MB000001",name:"Administrator",phone:"-",email:"admin@midori.com",password:"admin123",role:"admin",points:0}
+]);
+let orders=getData("midori_orders",[]);
+let cart=getData("midori_cart",[]);
+let currentUser=getData("midori_currentUser",null);
+
+// ปรับข้อมูลเดิมให้รองรับรหัสสินค้า/รหัสสมาชิก โดยไม่ลบข้อมูลเดิม
+products=products.map((p,i)=>({...p,code:p.code||`MT${String(i+1).padStart(3,"0")}`,stock:Number.isFinite(Number(p.stock))?Number(p.stock):20}));
+users=users.map((u,i)=>({...u,memberCode:u.memberCode||`MB${String(i+1).padStart(3,"0")}`}));
+saveData("midori_products",products);
+saveData("midori_users",users);
+let editingProductId=null;
+
+// ---------------- NAVIGATION ----------------
+
+function showPage(page) {
+  if(page==="admin" && currentUser?.role!=="admin") {
+    alert("เฉพาะผู้ดูแลระบบเท่านั้น");
+    return showPage("home");
+  }
+  if(["profile","history"].includes(page) && !currentUser) {
+    alert("กรุณาเข้าสู่ระบบก่อน");
+    return showPage("login");
+  }
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  if(page==="products") renderProducts();
+  if(page==="cart") renderCart();
+  if(page==="profile") renderProfile();
+  if(page==="history") renderHistory();
+  if(page==="admin") renderAdmin();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateNavigation() {
+  const logged=!!currentUser;
+  document.getElementById("loginNav").style.display=logged?"none":"inline-block";
+  document.getElementById("registerNav").style.display=logged?"none":"inline-block";
+  document.getElementById("profileNav").style.display=logged?"inline-block":"none";
+  document.getElementById("historyNav").style.display=logged?"inline-block":"none";
+  document.getElementById("adminNav").style.display=currentUser?.role==="admin"?"inline-block":"none";
+  document.getElementById("logoutNav").style.display=logged?"inline-block":"none";
+  document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+}
+
+// ---------------- AUTH ----------------
+
+function register(e) {
+  e.preventDefault();
+  const name=document.getElementById("regName").value.trim();
+  const phone=document.getElementById("regPhone").value.trim();
+  const email=document.getElementById("regEmail").value.trim().toLowerCase();
+  const password=document.getElementById("regPassword").value;
+
+  if(users.some(u=>u.email===email)) return alert("อีเมลนี้มีบัญชีแล้ว");
+
+  const user={id:Date.now(),memberCode:"MB"+String(Date.now()).slice(-6),name,phone,email,password,role:"customer",points:0};
+  users.push(user);
+  saveData("midori_users",users);
+  currentUser=user;
+  saveData("midori_currentUser",currentUser);
+  updateNavigation();
+  alert("สมัครสมาชิกสำเร็จ!");
+  showPage("profile");
+}
+
+function login(e) {
+  e.preventDefault();
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+  const user=users.find(u=>u.email===email && u.password===password);
+
+  if(!user) return alert("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+
+  currentUser=user;
+  saveData("midori_currentUser",currentUser);
+  updateNavigation();
+  alert("เข้าสู่ระบบสำเร็จ!");
+  showPage(user.role==="admin"?"admin":"home");
+}
+
+function logout() {
+  currentUser=null;
+  saveData("midori_currentUser",null);
+  updateNavigation();
+  alert("ออกจากระบบแล้ว");
+  showPage("home");
+}
+
+// ---------------- PRODUCTS ----------------
+
+function productCard(p) {
+  return `<div class="card">
+    <img src="${escapeHTML(p.image||"")}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/600x400/e9e6d5/315b43?text=MIDORI+MATCHA'">
+    <div class="card-body">
+      <span class="badge">${escapeHTML(p.category)}</span>
+      <h3>${escapeHTML(p.name)}</h3>
+      <div class="price">฿${Number(p.price).toLocaleString("th-TH")}</div>
+      <p style="font-size:13px;color:#788276;margin-bottom:10px">รหัสสินค้า: ${escapeHTML(p.code||"-")} · คงเหลือ ${Number(p.stock??0)}</p>
+      <button class="btn" onclick="addToCart(${Number(p.id)})" ${Number(p.stock??0)<=0?'disabled style="opacity:.5"':''}>${Number(p.stock??0)<=0?'สินค้าหมด':'เพิ่มลงตะกร้า'}</button>
+    </div>
+  </div>`;
+}
+
+function renderProducts() {
+  const search=(document.getElementById("searchProduct")?.value||"").toLowerCase();
+  const category=document.getElementById("categoryFilter")?.value||"ทั้งหมด";
+  const list=products.filter(p=>
+    (p.name.toLowerCase().includes(search)||(p.code||"").toLowerCase().includes(search)) &&
+    (category==="ทั้งหมด"||p.category===category)
+  );
+  document.getElementById("productList").innerHTML=list.length
+    ?list.map(productCard).join("")
+    :'<div class="empty">ไม่พบสินค้า</div>';
+}
+
+function renderFeatured() {
+  document.getElementById("featured").innerHTML=products.slice(0,3).map(productCard).join("");
+}
+
+function addProduct(e) {
+  e.preventDefault();
+  if(currentUser?.role!=="admin") return;
+  const code=document.getElementById("newCode").value.trim().toUpperCase();
+  const p={
+    id:editingProductId??Date.now(),code,
+    name:document.getElementById("newName").value.trim(),
+    price:Number(document.getElementById("newPrice").value),
+    category:document.getElementById("newCategory").value,
+    stock:Number(document.getElementById("newStock").value),
+    image:document.getElementById("newImage").value.trim()||"https://placehold.co/600x400/e9e6d5/315b43?text=MIDORI"
+  };
+  if(!p.code||!p.name||p.price<=0||p.stock<0||!Number.isFinite(p.stock)) return alert("กรุณากรอกข้อมูลให้ถูกต้อง");
+  if(products.some(x=>x.code.toLowerCase()===code.toLowerCase()&&x.id!==editingProductId)) return alert("รหัสสินค้านี้มีอยู่แล้ว");
+  const wasEditing=editingProductId!==null;
+  if(!wasEditing) products.push(p);
+  else products=products.map(x=>x.id===editingProductId?p:x);
+  saveData("midori_products",products);
+  resetProductForm();
+  renderAdmin();renderProducts();renderFeatured();
+  alert(wasEditing?"แก้ไขสินค้าเรียบร้อย":"เพิ่มสินค้าเรียบร้อย");
+}
+
+function resetProductForm(){
+  editingProductId=null;
+  const form=document.querySelector('#admin form');
+  if(form) form.reset();
+  document.getElementById('newStock').value=20;
+  document.getElementById('productFormTitle').textContent='เพิ่มสินค้าใหม่';
+  document.getElementById('productSubmit').textContent='เพิ่มสินค้า';
+  document.getElementById('cancelProductEdit').style.display='none';
+}
+
+function deleteProduct(id) {
+  if(!confirm("ต้องการลบสินค้านี้ใช่ไหม?")) return;
+  products=products.filter(p=>p.id!==id);
+  saveData("midori_products",products);
+  renderAdmin();
+  renderFeatured();
+  renderProducts();
+}
+
+function editProduct(id) {
+  const p=products.find(x=>x.id===id);if(!p)return;
+  editingProductId=id;
+  document.getElementById('newCode').value=p.code||'';
+  document.getElementById('newName').value=p.name;
+  document.getElementById('newPrice').value=p.price;
+  document.getElementById('newCategory').value=p.category;
+  document.getElementById('newStock').value=p.stock??20;
+  document.getElementById('newImage').value=p.image||'';
+  document.getElementById('productFormTitle').textContent='แก้ไขสินค้า '+p.code;
+  document.getElementById('productSubmit').textContent='บันทึกการแก้ไข';
+  document.getElementById('cancelProductEdit').style.display='inline-block';
+  document.getElementById('admin').scrollIntoView({behavior:'smooth'});
+}
+
+function addMember(){
+  const name=prompt('ชื่อสมาชิก');if(name===null)return;
+  const phone=prompt('เบอร์โทรศัพท์');if(phone===null)return;
+  const email=prompt('อีเมล');if(email===null)return;
+  if(!name.trim()||!phone.trim()||!/^\S+@\S+\.\S+$/.test(email.trim()))return alert('กรุณากรอกข้อมูลให้ถูกต้อง');
+  if(users.some(u=>u.email.toLowerCase()===email.trim().toLowerCase()))return alert('อีเมลนี้มีสมาชิกแล้ว');
+  const member={id:Date.now(),memberCode:'MB'+String(Date.now()).slice(-6),name:name.trim(),phone:phone.trim(),email:email.trim().toLowerCase(),password:'',role:'customer',points:0};
+  users.push(member);saveData('midori_users',users);renderAdmin();
+}
+function editMember(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  const name=prompt('ชื่อสมาชิก',u.name);if(name===null)return;
+  const phone=prompt('เบอร์โทรศัพท์',u.phone||'');if(phone===null)return;
+  const email=prompt('อีเมล',u.email);if(email===null)return;
+  if(!name.trim()||!/^\S+@\S+\.\S+$/.test(email.trim()))return alert('ข้อมูลไม่ถูกต้อง');
+  u.name=name.trim();u.phone=phone.trim();u.email=email.trim().toLowerCase();
+  saveData('midori_users',users);
+  if(currentUser?.id===id){currentUser=u;saveData('midori_currentUser',currentUser);}
+  renderAdmin();
+}
+function deleteMember(id){
+  const u=users.find(x=>x.id===id);if(!u||u.role==='admin')return alert('ไม่สามารถลบผู้ดูแลระบบได้');
+  if(!confirm('ต้องการลบสมาชิก '+u.name+' หรือไม่?'))return;
+  users=users.filter(x=>x.id!==id);saveData('midori_users',users);renderAdmin();
+}
+function viewAdminOrder(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  const lines=(o.items||[]).map(i=>`${i.name} x ${i.qty} = ฿${i.price*i.qty}`).join('\n');
+  alert(`คำสั่งซื้อ ${o.id}\n${lines}\nยอดรวม ฿${o.total}`);
+}
+
+// ---------------- CART ----------------
+
+function addToCart(id) {
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const item=cart.find(x=>x.id===id);
+  const inCart=item?item.qty:0;
+  if(Number(p.stock??9999)<=inCart)return alert("สินค้าหมดหรือจำนวนไม่เพียงพอ");
+  if(item)item.qty++;
+  else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+  saveData("midori_cart",cart);
+  updateNavigation();
+  alert("เพิ่มสินค้าในตะกร้าแล้ว");
+}
+
+function changeQty(id,amount) {
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  const product=products.find(p=>p.id===id);
+  if(amount>0&&product&&item.qty>=Number(product.stock??9999)){
+    return alert("จำนวนสินค้าในคลังไม่เพียงพอ");
+  }
+  item.qty+=amount;
+  cart=cart.filter(x=>x.qty>0);
+  saveData("midori_cart",cart);
+  renderCart();
+  updateNavigation();
+}
+
+function removeCart(id) {
+  cart=cart.filter(x=>x.id!==id);
+  saveData("midori_cart",cart);
+  renderCart();
+  updateNavigation();
+}
+
+function renderCart() {
+  const box=document.getElementById("cartContent");
+  if(!cart.length) {
+    box.innerHTML=`<div class="empty">ยังไม่มีสินค้าในตะกร้า<br><br><button class="btn" onclick="showPage('products')">เลือกซื้อสินค้า</button></div>`;
+    return;
+  }
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  box.innerHTML=`
+    <div class="table-wrap"><table>
+    <thead><tr><th>สินค้า</th><th>ราคา</th><th>จำนวน</th><th>รวม</th><th></th></tr></thead>
+    <tbody>${cart.map(i=>`<tr>
+      <td>${escapeHTML(i.name)}</td>
+      <td>฿${i.price}</td>
+      <td><div class="qty">
+        <button onclick="changeQty(${i.id},-1)">-</button>${i.qty}
+        <button onclick="changeQty(${i.id},1)">+</button>
+      </div></td>
+      <td>฿${i.price*i.qty}</td>
+      <td><button class="btn red small" onclick="removeCart(${i.id})">ลบ</button></td>
+    </tr>`).join("")}</tbody></table></div>
+    <hr><h3 style="text-align:right">ยอดรวม ฿${total.toLocaleString("th-TH")}</h3>
+    <p style="text-align:right;margin:15px 0"><button class="btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button></p>`;
+}
+
+function checkout() {
+  if(!currentUser) {
+    alert("กรุณาเข้าสู่ระบบก่อนสั่งซื้อ");
+    return showPage("login");
+  }
+  if(!cart.length)return;
+  if(!confirm("ยืนยันคำสั่งซื้อหรือไม่?"))return;
+
+  for(const item of cart){const product=products.find(p=>p.id===item.id);if(!product||Number(product.stock??9999)<item.qty)return alert("สินค้า "+item.name+" มีจำนวนไม่เพียงพอ");}
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const order={
+    id:"MD"+Date.now(),
+    userId:currentUser.id,
+    userCode:currentUser.memberCode||"",
+    name:currentUser.name,
+    email:currentUser.email,
+    items:cart.map(i=>({...i})),
+    total,
+    date:new Date().toLocaleString("th-TH"),
+    status:"รอตรวจสอบ"
+  };
+  orders.push(order);
+  cart.forEach(item=>{const product=products.find(p=>p.id===item.id);if(product&&product.stock!==undefined)product.stock-=item.qty;});
+  saveData("midori_products",products);
+  saveData("midori_orders",orders);
+
+  const points=Math.floor(total/10);
+  currentUser.points=(currentUser.points||0)+points;
+  users=users.map(u=>u.id===currentUser.id?currentUser:u);
+  saveData("midori_users",users);
+  saveData("midori_currentUser",currentUser);
+
+  cart=[];
+  saveData("midori_cart",cart);
+  updateNavigation();
+  alert("สั่งซื้อสำเร็จ! คุณได้รับ "+points+" แต้ม");
+  showPage("history");
+}
+
+// ---------------- PROFILE & HISTORY ----------------
+
+function renderProfile() {
+  if(!currentUser)return;
+  document.getElementById("profileContent").innerHTML=`
+    <h3>${escapeHTML(currentUser.name)}</h3>
+    <p>รหัสสมาชิก: ${escapeHTML(currentUser.memberCode||"-")}</p>
+    <p>อีเมล: ${escapeHTML(currentUser.email)}</p>
+    <p>เบอร์โทรศัพท์: ${escapeHTML(currentUser.phone||"-")}</p>
+    <hr><p>ระดับสมาชิก: ${currentUser.role==="admin"?"Administrator":"Customer"}</p>
+    <p>แต้มสะสม: <strong style="color:var(--green)">${currentUser.points||0} แต้ม</strong></p>
+    <br><button class="btn" onclick="showPage('history')">ดูประวัติการสั่งซื้อ</button>`;
+}
+
+function renderHistory() {
+  const list=orders.filter(o=>o.userId===currentUser?.id).reverse();
+  document.getElementById("historyContent").innerHTML=list.length?list.map(o=>`
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <strong>คำสั่งซื้อ ${escapeHTML(o.id)}</strong>
+        <span class="badge">${escapeHTML(o.status)}</span>
+      </div>
+      <p style="color:#888;font-size:13px">${escapeHTML(o.date)}</p><hr>
+      ${o.items.map(i=>`<p>${escapeHTML(i.name)} × ${i.qty} — ฿${i.price*i.qty}</p>`).join("")}
+      <hr><h3>ยอดรวม ฿${o.total.toLocaleString("th-TH")}</h3>
+    </div>`).join(""):'<div class="empty">ยังไม่มีประวัติการสั่งซื้อ</div>';
+}
+
+// ---------------- ADMIN ----------------
+
+function renderAdmin() {
+  if(currentUser?.role!=="admin")return;
+  document.getElementById("adminStats").innerHTML=`
+    <div class="stat"><span>สินค้าทั้งหมด</span><strong>${products.length}</strong></div>
+    <div class="stat"><span>คำสั่งซื้อ</span><strong>${orders.length}</strong></div>
+    <div class="stat"><span>สมาชิก</span><strong>${users.filter(u=>u.role==="customer").length}</strong></div>
+    <div class="stat"><span>ยอดขายรวม</span><strong>฿${orders.filter(o=>o.status!=="ยกเลิก").reduce((s,o)=>s+Number(o.total||0),0).toLocaleString("th-TH")}</strong></div>`;
+
+  document.getElementById("adminProducts").innerHTML=products.map(p=>`
+    <tr><td><strong>${escapeHTML(p.code||'-')}</strong></td><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.category)}</td><td>฿${Number(p.price).toLocaleString("th-TH")}</td><td>${Number(p.stock??0)}</td>
+    <td><div class="actions"><button class="btn small" onclick="editProduct(${p.id})">แก้ไข</button><button class="btn red small" onclick="deleteProduct(${p.id})">ลบ</button></div></td></tr>`).join("")||'<tr><td colspan="6">ยังไม่มีสินค้า</td></tr>';
+
+  document.getElementById("adminOrders").innerHTML=orders.length?orders.slice().reverse().map(o=>{
+    const member=users.find(u=>u.id===o.userId);
+    return `<tr><td>${escapeHTML(o.id)}</td><td>${escapeHTML(o.name||'-')}</td><td>${escapeHTML(o.userCode||member?.memberCode||'-')}</td><td>฿${Number(o.total||0).toLocaleString("th-TH")}</td><td>${escapeHTML(o.date||'-')}</td>
+    <td><select onchange="updateStatus('${o.id}',this.value)">${["รอตรวจสอบ","กำลังเตรียมสินค้า","จัดส่งแล้ว","สำเร็จ","ยกเลิก"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td>
+    <td><button class="btn small" onclick="viewAdminOrder('${o.id}')">ดูรายการ</button><button class="btn red small" onclick="deleteOrder('${o.id}')">ลบ</button></td></tr>`;
+  }).join(""):'<tr><td colspan="7">ยังไม่มีคำสั่งซื้อ</td></tr>';
+
+  document.getElementById("adminMembers").innerHTML=users.filter(u=>u.role==="customer").map(u=>`
+    <tr><td>${escapeHTML(u.memberCode||'-')}</td><td>${escapeHTML(u.name)}</td><td>${escapeHTML(u.email)}</td><td>${escapeHTML(u.phone||'-')}</td><td>${u.points||0}</td>
+    <td><div class="actions"><button class="btn small" onclick="editMember(${u.id})">แก้ไข</button><button class="btn red small" onclick="deleteMember(${u.id})">ลบ</button></div></td></tr>`).join("")||'<tr><td colspan="6">ยังไม่มีสมาชิก</td></tr>';
+}
+
+function updateStatus(id,status) {
+  const o=orders.find(x=>x.id===id);
+  if(!o)return;
+  o.status=status;
+  saveData("midori_orders",orders);
+  renderAdmin();
+}
+
+function deleteOrder(id) {
+  if(!confirm("ต้องการลบคำสั่งซื้อนี้หรือไม่?"))return;
+  orders=orders.filter(o=>o.id!==id);
+  saveData("midori_orders",orders);
+  renderAdmin();
+}
+
+// ป้องกัน HTML จากข้อความที่ผู้ใช้กรอกไม่ให้แสดงเป็นแท็ก
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+// ---------------- START ----------------
+
+updateNavigation();
+renderFeatured();
+</script>
+</body>
+</html>
